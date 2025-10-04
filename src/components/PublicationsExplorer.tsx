@@ -41,17 +41,26 @@ export const PublicationsExplorer = () => {
       const pubs: Publication[] = lines
         .filter(line => line.trim())
         .map(line => {
-          const match = line.match(/^"?([^"]+)"?,(.+)$/);
-          if (match) {
-            return {
-              Title: match[1].replace(/^"/, '').replace(/"$/, ''),
-              Link: match[2].trim()
-            };
+          // Handle CSV with quoted fields containing commas
+          const lastCommaIndex = line.lastIndexOf(',');
+          if (lastCommaIndex === -1) return null;
+          
+          let title = line.substring(0, lastCommaIndex).trim();
+          const link = line.substring(lastCommaIndex + 1).trim();
+          
+          // Remove surrounding quotes if present
+          if (title.startsWith('"') && title.endsWith('"')) {
+            title = title.substring(1, title.length - 1);
+          } else if (title.startsWith('﻿"') && title.endsWith('"')) {
+            // Handle BOM + quote
+            title = title.substring(2, title.length - 1);
           }
-          return null;
+          
+          return { Title: title, Link: link };
         })
-        .filter((pub): pub is Publication => pub !== null);
+        .filter((pub): pub is Publication => pub !== null && pub.Title.length > 0);
       
+      console.log(`Loaded ${pubs.length} publications`);
       setPublications(pubs);
       setFilteredPubs(pubs);
       setLoading(false);
