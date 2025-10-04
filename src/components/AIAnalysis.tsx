@@ -77,7 +77,7 @@ export const AIAnalysis = ({ publications }: AIAnalysisProps) => {
           </CardHeader>
           <CardContent>
             <Button 
-              className="w-full bg-primary hover:bg-primary/90"
+              className="w-full bg-primary hover:bg-primary/90 text-white hover:text-white"
               disabled={loading}
             >
               {loading && activeType === 'summary' ? (
@@ -101,7 +101,7 @@ export const AIAnalysis = ({ publications }: AIAnalysisProps) => {
           </CardHeader>
           <CardContent>
             <Button 
-              className="w-full bg-secondary hover:bg-secondary/90"
+              className="w-full bg-secondary hover:bg-secondary/90 text-white hover:text-white"
               disabled={loading}
             >
               {loading && activeType === 'trends' ? (
@@ -126,7 +126,7 @@ export const AIAnalysis = ({ publications }: AIAnalysisProps) => {
           <CardContent>
             <Button 
               variant="outline"
-              className="w-full border-primary/30 hover:bg-primary/10"
+              className="w-full border-primary/30 hover:bg-primary/10 text-white hover:text-white"
               disabled={loading}
             >
               {loading && activeType === 'insights' ? (

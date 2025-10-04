@@ -42,7 +42,7 @@ export const Hero = ({ onNavigate }: HeroProps) => {
         <div className="flex flex-wrap gap-4 justify-center">
           <Button 
             size="lg" 
-            className="bg-primary hover:bg-primary/90 text-primary-foreground shadow-glow transition-all"
+            className="bg-primary hover:bg-primary/90 text-white hover:text-white shadow-glow transition-all"
             onClick={() => onNavigate('explorer')}
           >
             <Search className="mr-2 h-5 w-5" />

@@ -70,10 +70,11 @@ const Index = () => {
           <Button
             onClick={() => setCurrentSection("home")}
             variant="outline"
-            className="border-primary/50 hover:bg-primary/10 backdrop-blur-sm"
+            className="border-0 hover:bg-primary/10 backdrop-blur-sm p-2"
+            aria-label="Home"
+            title="Home"
           >
-            <Home className="mr-2 h-4 w-4" />
-            Home
+            <Home className="h-4 w-4" style={{ stroke: '#ffffff' }} />
           </Button>
         </div>
       )}
@@ -85,7 +86,7 @@ const Index = () => {
             variant={currentSection === "explorer" ? "default" : "outline"}
             className={currentSection === "explorer" 
               ? "bg-primary hover:bg-primary/90" 
-              : "border-primary/50 hover:bg-primary/10 backdrop-blur-sm"
+                : "border-primary/50 hover:bg-primary/10 backdrop-blur-sm text-white hover:text-white"
             }
             size="sm"
           >
@@ -96,7 +97,7 @@ const Index = () => {
             variant={currentSection === "trends" ? "default" : "outline"}
             className={currentSection === "trends" 
               ? "bg-primary hover:bg-primary/90" 
-              : "border-primary/50 hover:bg-primary/10 backdrop-blur-sm"
+                : "border-primary/50 hover:bg-primary/10 backdrop-blur-sm text-white hover:text-white"
             }
             size="sm"
           >
@@ -107,7 +108,7 @@ const Index = () => {
             variant={currentSection === "knowledge" ? "default" : "outline"}
             className={currentSection === "knowledge" 
               ? "bg-primary hover:bg-primary/90" 
-              : "border-primary/50 hover:bg-primary/10 backdrop-blur-sm"
+                : "border-primary/50 hover:bg-primary/10 backdrop-blur-sm text-white hover:text-white"
             }
             size="sm"
           >

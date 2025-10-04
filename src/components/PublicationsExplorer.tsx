@@ -126,7 +126,7 @@ export const PublicationsExplorer = () => {
                 variant="outline"
                 size="sm"
                 asChild
-                className="w-full border-primary/30 hover:bg-primary/10"
+                className="w-full border-primary/30 hover:bg-primary/10 text-white hover:text-white"
               >
                 <a href={pub.Link} target="_blank" rel="noopener noreferrer">
                   <ExternalLink className="mr-2 h-4 w-4" />
