@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Hero } from "@/components/Hero";
 import { PublicationsExplorer } from "@/components/PublicationsExplorer";
 import { AIAnalysis } from "@/components/AIAnalysis";
-import { KnowledgeGraph } from "@/components/KnowledgeGraph";
+// import { KnowledgeGraph } from "@/components/KnowledgeGraph";
 import { Button } from "@/components/ui/button";
 import { Home } from "lucide-react";
 
@@ -56,8 +56,8 @@ const Index = () => {
       case "trends":
       case "insights":
         return <AIAnalysis publications={publications} />;
-      case "knowledge":
-        return <KnowledgeGraph />;
+      case "bookmarks":
+        return <PublicationsExplorer showBookmarksOnly />;
       default:
         return <Hero onNavigate={setCurrentSection} />;
     }
@@ -104,15 +104,15 @@ const Index = () => {
             Analysis
           </Button>
           <Button
-            onClick={() => setCurrentSection("knowledge")}
-            variant={currentSection === "knowledge" ? "default" : "outline"}
-            className={currentSection === "knowledge" 
+            onClick={() => setCurrentSection("bookmarks")}
+            variant={currentSection === "bookmarks" ? "default" : "outline"}
+            className={currentSection === "bookmarks" 
               ? "bg-primary hover:bg-primary/90" 
                 : "border-primary/50 hover:bg-primary/10 backdrop-blur-sm text-white hover:text-white"
             }
             size="sm"
           >
-            Knowledge Graph
+            Bookmarks
           </Button>
         </nav>
       )}

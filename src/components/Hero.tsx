@@ -48,25 +48,14 @@ export const Hero = ({ onNavigate }: HeroProps) => {
             <Search className="mr-2 h-5 w-5" />
             Explore Publications
           </Button>
-          
-          <Button 
-            size="lg" 
+          <Button
+            size="lg"
             variant="secondary"
-            className="bg-secondary hover:bg-secondary/90"
+            className="bg-secondary hover:bg-secondary/90 text-white hover:text-white shadow-glow transition-all"
             onClick={() => onNavigate('trends')}
           >
             <TrendingUp className="mr-2 h-5 w-5" />
-            View Trends
-          </Button>
-          
-          <Button 
-            size="lg" 
-            variant="outline"
-            className="border-primary/50 hover:bg-primary/10"
-            onClick={() => onNavigate('insights')}
-          >
-            <Lightbulb className="mr-2 h-5 w-5" />
-            Get Insights
+            Analysis
           </Button>
         </div>
 
